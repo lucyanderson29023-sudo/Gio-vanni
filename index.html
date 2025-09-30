@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIAJAVEST</title>
+    <style>
+        
+        
+        body{
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        header{
+            background: #0d6efd;
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+        }
+        nav{
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            background: #e9ecef;
+            padding: 10px;
+        }
+
+            nav button{
+                padding: 10px 15px;
+                border: none;
+                background: #0d6efd;
+                color: #fff;
+                border-radius: 10px;
+                cursor: pointer;
+            }
+
+            nav button:hover{
+                background: #084298;
+            }
+
+            .content{
+                max-width: 600px;
+                margin: 20px auto;
+                background: #fff;
+                padding: 20px;
+                border-radius: 10px;
+                box-shadow: 0 8px rgba(0,0,0,0.1);
+            }
+
+            .plan{
+                border: 1px solid #ddd;
+                padding: 15px;
+                border-radius: 8px;
+                margin-bottom: 15px;
+            }
+
+            .hidden{display: none;}
+            .bank-details{
+                background: #f1f3f5;
+                padding: 10px;
+                border-radius: 5px;
+                margin-bottom: 10px;
+            }
+            input,select{
+                width: 100%;
+                padding: 8px;
+                margin-top: 5px;
+                margin-bottom: 10px;
+            }
+          .message{
+            background: #ffe3e3;
+            padding: 10px;
+            border-radius: 5px;
+            color: #c92a2a;
+            text-align: center;
+          }  
+
+    </style>
+</head>
+<body>
+    <div class="container">
+   <header>
+    <h1>NIAJAVEST</h1>
+   </header> 
+
+   <nav>
+    <button onclick="showSection('invest')">Invest</button>
+    <button onclick="showSection('deposit')">Deposit</button>
+    <button onclick="showSection('withdraw')">Withdraw</button>
+   </nav>
+
+   <div class="content">
+    <!--invest-->
+    <div class="hidden" id="invest">
+        <h2>Choose a Plan</h2>
+        <div class="pay">NGN20,000 to get NGN50,000</div>
+        <div class="pay">NGN50,000 to get NGN100,000</div>
+        <div class="pay">NGN200,000 to get NGN500,000</div>
+        <div class="pay">NGN500,000 to get NGN1,000,000</div>
+        <div class="pay">NGN1,000,000 to get NGN5,000,000</div>
+    </div>
+
+    <!--Deposit-->
+    <div id="deposit" class="hidden">
+        <h2>Choose a Plan</h2>
+        <div class="pay">NGN20,000 to get NGN50,000</div>
+        <div class="pay">NGN50,000 to get NGN100,000</div>
+        <div class="pay">NGN200,000 to get NGN500,000</div>
+        <div class="pay">NGN500,000 to get NGN1,000,000</div>
+        <div class="pay">NGN1,000,000 to get NGN5,000,000</div>
+
+        <h3>Bank Details</h3>
+        <div class="bank-details">
+            <p><strong>Account Number:</strong><span id="accNum">9022439901</span></p>
+            <p><strong>Bank:</strong>Palmpay</p>
+            <p><strong>Account Name:</strong> Sunday Omoniyi</p>
+            <button onclick="copyAccount()">Copy Account Number</button>
+        </div>
+        <p>Make sure your username is the same with your Account Name</p>
+    </div>
+
+    <!--withdraw-->
+    <div id="withdraw" class="hidden">
+        <h2>Withdraw Funds</h2>
+        <p><strong>Balance:</strong>NGN0</p>
+
+        <label for="bank">Choose your Bank</label>
+        <select name="" id="bank">
+            <option >Access Bank</option>
+            <option >GTBank</option>
+            <option >First Bank</option>
+            <option >UBA</option>
+            <option >Zenith Bank</option>
+            <option >Fidelity Bank</option>
+            <option >Union Bank</option>
+            <option >Ecobank</option>
+            <option >Polaris Bank</option>
+            <option >Keystone Bank</option>
+            <option >Stanbic IBTC</option>
+            <option >Wema Bank</option>
+            <option >Heritage Bank</option>
+            <option >Unity Bank</option>
+            <option >Jaiz Bank</option>
+            <option >Suntrust Bank</option>
+            <option >Providus Bank</option>
+            <option >Opay</option>
+            <option >Palmpay</option>
+            <option >Kuda</option>
+            <option >Moniepoint</option>
+        </select>
+
+        <label >Account Name</label>
+        <input type="text" id="accName" placeholder="Enter Account Name">
+
+        <label >Account Number</label>
+        <input type="text" id="accNumber" placeholder="Enter Account Number">
+
+        <button onclick="withdrawFunds()">Withdraw</button>
+
+        <div class="message hidden" id="withdrawMessage"></div>
+    </div>
+   </div>
+    </div>
+
+    <script>
+        function showSection(id){
+            document.querySelectorAll('.content> div').forEach(div =>
+                div.classList.add('hidden')
+            );
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function copyAccount(){
+            const accNum =document.getElementById("accNum").innerText;
+            navigator.clipboard.writeText(accNum).then(()=>
+        {
+            alert("Account number copied!");
+        }
+            );
+        }
+
+        function withdrawFunds(){
+            const messageDiv = document.getElementById('withdrawMessage');
+            messageDiv.innerText = "Deposit First! (And if deposited withdrawal will arrive in your account in 5 days)";
+            messageDiv.classList.remove('hidden')
+        }
+    </script>
+</body>
+</html>
